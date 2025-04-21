@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "662269034084",
+    "project_id": "kmksystems-e987b",
+    "storage_bucket": "kmksystems-e987b.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:662269034084:android:99ecfe532a2cc96568e971",
+        "android_client_info": {
+          "package_name": "com.example.kmksystems"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4t7rbBsNQCQh_yqWRaWUIOIRJgXLTxaQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:662269034084:android:a0965e28ded03b9b68e971",
+        "android_client_info": {
+          "package_name": "com.kmksystems.kmk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4t7rbBsNQCQh_yqWRaWUIOIRJgXLTxaQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
