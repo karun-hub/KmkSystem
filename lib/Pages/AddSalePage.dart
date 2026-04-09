@@ -27,12 +27,15 @@ class _SalesFormPageState extends State<SalesFormPage> {
   void validateAndSave() async {
     if (_validateFields()) {
       try {
-        // Check for duplicate invoice number on the same date
         final date = DateFormat("dd-MM-yyyy").parse(dateController.text);
+        final financialYear = _getFinancialYear(date);
+        final invoiceNo = invoiceController.text.trim();
+
+        // Check for duplicate invoice number within the same financial year.
         final duplicateQuery = await FirebaseFirestore.instance
             .collection(selectedCompany!)
-            .where("date", isEqualTo: date)
-            .where("invoiceNo", isEqualTo: invoiceController.text)
+            .where("financialYear", isEqualTo: financialYear)
+            .where("invoiceNo", isEqualTo: invoiceNo)
             .where("type", isEqualTo: "sales")
             .get();
 
@@ -44,7 +47,7 @@ class _SalesFormPageState extends State<SalesFormPage> {
               return AlertDialog(
                 title: Text("Duplicate Invoice"),
                 content: Text(
-                  "An invoice with number '${invoiceController.text}' already exists for ${dateController.text}",
+                  "Invoice '$invoiceNo' already exists in financial year $financialYear",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).primaryColor,
@@ -67,7 +70,8 @@ class _SalesFormPageState extends State<SalesFormPage> {
           "id": id,
           "companyName": selectedCompany,
           "date": date,
-          "invoiceNo": invoiceController.text,
+          "invoiceNo": invoiceNo,
+          "financialYear": financialYear,
           "amount": int.parse(amountController.text),
           "type": "sales"
         };
@@ -94,6 +98,12 @@ class _SalesFormPageState extends State<SalesFormPage> {
         );
       }
     }
+  }
+
+  String _getFinancialYear(DateTime date) {
+    final startYear = date.month >= 4 ? date.year : date.year - 1;
+    final endYear = startYear + 1;
+    return "$startYear-$endYear";
   }
 
   bool _validateFields() {
